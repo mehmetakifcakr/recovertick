@@ -1,0 +1,44 @@
+name: Bug report
+description: Report a reproducible behavior that differs from the documented contract.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include credentials, private data, or sensitive device logs. Use the repository's security policy for suspected vulnerabilities.
+  - type: input
+    id: version
+    attributes:
+      label: RecoverTick version or commit
+      placeholder: "0.1.0 or commit SHA"
+    validations:
+      required: true
+  - type: input
+    id: rust
+    attributes:
+      label: Rust toolchain and target
+      placeholder: "rustc --version; target triple"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproducer
+      description: Include the model, initial state, policy, fallback, commands, and trace if relevant.
+      render: rust
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Checks and relevant output
+      description: List the exact commands run and redact sensitive information.
+    validations:
+      required: false

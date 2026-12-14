@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.1.0 — Initial source release
+## Unreleased
+
+* Correct repository and documentation links in package metadata and README.
+* Add contribution, issue, pull request and vulnerability-reporting guidance.
+
+## 0.1.0 — Initial source snapshot (not published)
 
 * Typed pure reducer with state/event/fault/effect associated types.
 * Nondecreasing logical ticks and positive fixed backoff.
