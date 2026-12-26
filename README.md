@@ -18,18 +18,20 @@ certification, hardware recovery, durable logging or a measured MCU worst-case
 execution time. The crate has not been published to crates.io, and no GitHub
 Release is currently listed.
 
-## Five-line quick start
+## Quick start
 
 The bundled `Motor` is a simulation model. In your controller, implement `Model`
 with your own `State`, `Event`, `Fault` and `Effect` types.
 
 ```rust
+fn main() {
 use recovertick::{demo::{Motor, MotorEvent, MotorState}, Command, Engine, Policy, Transition};
-let policy = Policy::new(2, 3)?;
+let policy = Policy::new(2, 3).unwrap();
 let fallback = Transition::silent(MotorState::Stopped);
-let mut engine = Engine::<Motor, 16>::new(Motor, MotorState::Idle, policy, fallback)?;
-let decision = engine.dispatch(Command::event(1, MotorEvent::Start))?;
+let mut engine = Engine::<Motor, 16>::new(Motor, MotorState::Idle, policy, fallback).unwrap();
+let decision = engine.dispatch(Command::event(1, MotorEvent::Start)).unwrap();
 assert_eq!(decision.after.state, MotorState::Running);
+}
 ```
 
 Run the complete fault/recovery/replay example:
@@ -144,12 +146,23 @@ Journal RAM grows linearly with capacity; `take_journal` may initialize/move a
 whole segment, and callers must budget archive buffers and stack usage.
 
 See [measured host layouts, benchmark method and unverified MCU targets](docs/PERFORMANCE.md).
-For a reproducible local report:
+To reproduce the host measurements from a checkout, record the commit, toolchain
+and platform with the results. Run the benchmark three times and report each
+run’s p50 and p99. Avoid comparing results across different build profiles or
+machines without recording the differences.
 
 ```sh
+git rev-parse HEAD
+rustc -Vv
+uname -sm
+cargo tree --locked --offline
 cargo run --release --example footprint --locked
 cargo bench --bench dispatch --locked
 ```
+
+The benchmark measures successful counter dispatches in batches of 256. The
+percentiles summarize average dispatch time per batch. Fault recovery, driver
+I/O and MCU timing require separate measurements.
 
 ## Verify and contribute
 
