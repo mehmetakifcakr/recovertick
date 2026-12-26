@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.1]
+
+- Document verified cross-platform CI and reproducible host benchmark results.
+- Add a security policy and issue reporting templates.
+
 ## Unreleased
 
 * Correct repository and documentation links in package metadata and README.
