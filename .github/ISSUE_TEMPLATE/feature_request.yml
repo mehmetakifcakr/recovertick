@@ -1,0 +1,26 @@
+name: Feature request
+description: Propose a focused improvement to RecoverTick's documented use cases.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and use case
+      description: What user need is not met by the current API?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe observable behavior, including failure and boundary cases.
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints and alternatives
+      description: Note no_std, allocation, dependency, compatibility, or resource constraints that matter.
+    validations:
+      required: false

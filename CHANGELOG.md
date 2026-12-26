@@ -1,6 +1,16 @@
 # Changelog
 
-## 0.1.0 — Initial source release
+## [0.1.1]
+
+- Document verified cross-platform CI and reproducible host benchmark results.
+- Add a security policy and issue reporting templates.
+
+## Unreleased
+
+* Correct repository and documentation links in package metadata and README.
+* Add contribution, issue, pull request and vulnerability-reporting guidance.
+
+## 0.1.0 — Initial source snapshot (not published)
 
 * Typed pure reducer with state/event/fault/effect associated types.
 * Nondecreasing logical ticks and positive fixed backoff.

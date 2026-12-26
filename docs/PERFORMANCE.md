@@ -90,10 +90,11 @@ cost, with O(N) workspace and O(N) initialization; use N=1 for verification.
 * Workflow/Dependabot YAML parsed; 21 workflow shell blocks passed `bash -n`.
 * Release metadata accepted `v0.1.0` and rejected a mismatched `v0.2.0` tag.
 
-The package metadata warning about missing repository/homepage/documentation URLs
-is expected before a real repository exists. Replace those with actual project
-URLs before public distribution; no placeholder URLs were inserted.
+The package metadata points to the existing repository and docs.rs destination.
+The crates.io name check and any actual publication remain separate release
+steps; a package dry-run does not reserve a crate name or upload an artifact.
 
-GitHub Actions, Linux/Windows builds on remote runners, hardware-in-the-loop,
-formal verification and a real registry upload were not performed. The workflow
-defines those host CI checks for the eventual repository.
+The repository's GitHub Actions workflow has run successfully on `main`, and
+the recorded CI run includes Linux, Windows, macOS, MSRV, embedded-target and
+package checks. That evidence is not a substitute for hardware-in-the-loop,
+formal verification or a real registry upload; none of those is claimed here.
