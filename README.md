@@ -164,6 +164,17 @@ The benchmark measures successful counter dispatches in batches of 256. The
 percentiles summarize average dispatch time per batch. Fault recovery, driver
 I/O and MCU timing require separate measurements.
 
+### Verified CI results
+
+The [26 December 2026 CI run](https://github.com/mehmetakifcakr/recovertick/actions/runs/51956034517)
+passed formatting, Clippy, debug and release tests on Linux, Windows and macOS,
+Rust 1.85.1 compatibility, the Cortex-M build and package dry-run. The
+[Linux Rust 1.85.1 job](https://github.com/mehmetakifcakr/recovertick/actions/runs/51956034517/job/160638469736)
+passed 25 tests in each build profile and one doctest. Its optimized benchmark
+reported p50 **12.56 ns** and p99 **15.14 ns** per dispatch using batch averages
+(1,000 batches of 256 dispatches) on an x86-64 Ubuntu runner. These figures
+come from a single CI run on a host runner and do not establish MCU timing.
+
 ## Verify and contribute
 
 ```sh
