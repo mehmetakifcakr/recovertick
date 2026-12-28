@@ -13,7 +13,7 @@ and simulation. A pure application model proposes typed state transitions and
 effect intents. The engine owns logical time, bounded retries, terminal fallback
 and an allocation-free decision journal.
 
-This is the working 0.1.0 source baseline and MVP. It does not claim safety
+This is the working 0.1.1 source baseline and MVP. It does not claim safety
 certification, hardware recovery, durable logging or a measured MCU worst-case
 execution time. The crate has not been published to crates.io, and no GitHub
 Release is currently listed.
